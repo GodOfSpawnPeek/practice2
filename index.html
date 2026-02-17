@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ-чат (локальная база)</title>
+    <link rel="stylesheet" href="./dist/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__inner">
+          <div>
+            <h1 class="header__title">FAQ-чат</h1>
+            <p class="header__subtitle">
+              Задайте вопрос — я постараюсь найти ответ в локальной базе FAQ и покажу похожие варианты.
+            </p>
+          </div>
+
+          <div class="header__actions">
+            <button id="clearBtn" class="btn btn--secondary" type="button" title="Очистить историю диалога">
+              Очистить
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel panel--chat" aria-label="Чат">
+          <div id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+          <form id="form" class="composer" autocomplete="off">
+            <label class="composer__label" for="input">Ваш вопрос</label>
+            <div class="composer__row">
+              <input
+                id="input"
+                class="composer__input"
+                type="text"
+                placeholder="Например: Как сбросить пароль?"
+                maxlength="300"
+              />
+              <button id="sendBtn" class="btn btn--primary" type="submit">Отправить</button>
+            </div>
+
+            <div class="quick">
+              <div class="quick__title">Быстрые вопросы</div>
+              <div id="quick" class="quick__buttons" aria-label="Быстрые вопросы"></div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel panel--side" aria-label="Похожие вопросы">
+          <div class="side">
+            <div class="side__header">
+              <h2 class="side__title">Похожие вопросы</h2>
+              <p class="side__hint">Подсветка показывает совпавшие слова из вашего запроса.</p>
+            </div>
+            <div id="similar" class="similar" role="list"></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>Работает полностью на фронтенде, история хранится в localStorage.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
+
